@@ -19,8 +19,8 @@ public record RegisterRequestDTO(
         String email,
 
         @Pattern(
-                regexp = "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$",
-                message = "A senha deve conter pelo menos 8 caracteres, incluindo letras e números"
+                regexp = "^(?=.*[A-Za-z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s])\\S{8,}$",
+                message = "A senha deve conter pelo menos 8 caracteres, incluindo letras, números e um caractere especial"
         )
         @NotBlank(message = "Insira sua senha")
         String password,
